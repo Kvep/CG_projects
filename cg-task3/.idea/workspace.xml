@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="412f14ad-ca45-43cc-a7f2-06ccb395febb" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/junit_jupiter.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/com/cgvsu/math/AffineTransform.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/com/cgvsu/math/AffineTransformTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/com/cgvsu/obj/AffineTransformIntegrationTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cg-task3.iml" beforeDir="false" afterPath="$PROJECT_DIR$/CG_task3_8.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/cgvsu/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/cgvsu/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/cgvsu/math/Vector.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/cgvsu/math/Vector2.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/cgvsu/math/Vector3.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/cgvsu/model/Model.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/cgvsu/model/Model.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/cgvsu/obj/ObjReader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/cgvsu/obj/ObjReader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/cgvsu/obj/ObjWriter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/cgvsu/obj/ObjWriter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/resources/3DModels/CaracalCube/caracal_texture.png" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6
+}</component>
+  <component name="ProjectId" id="3M0x0qbnTfdqj7oU8FThQsUOQxo" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.All in CG_task3_8.executor": "Run",
+    "JUnit.ModelTest.executor": "Run",
+    "JUnit.ObjReaderTest.executor": "Run",
+    "JUnit.ObjWriterTest.executor": "Run",
+    "JUnit.PolygonTest.executor": "Run",
+    "JUnit.VectorTest.executor": "Run",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/Huawei/IdeaProjects/cg-task3",
+    "project.structure.last.edited": "Libraries",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="com.cgvsu.obj" />
+      <recent name="com.cgvsu.math" />
+    </key>
+  </component>
+  <component name="RunManager" selected="JUnit.All in CG_task3_8">
+    <configuration name="Main" type="Application" factoryName="Application">
+      <option name="MAIN_CLASS_NAME" value="com.cgvsu.Main" />
+      <module name="CG_task3_8" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="All in CG_task3_8" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CG_task3_8" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Application.Main" />
+      <item itemvalue="JUnit.All in CG_task3_8" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.All in CG_task3_8" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="412f14ad-ca45-43cc-a7f2-06ccb395febb" name="Changes" comment="" />
+      <created>1794501065318</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794501065318</updated>
+    </task>
+    <servers />
+  </component>
+</project>
