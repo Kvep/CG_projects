@@ -4,11 +4,158 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2807425f-d91b-48d0-bb9e-dff83d7bcada" name="Changes" comment="" />
+    <list default="true" id="2807425f-d91b-48d0-bb9e-dff83d7bcada" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../cg-task3/.idea/libraries/junit_jupiter.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/.idea/uiDesigner.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/CG_task3_8.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/production/CG_task3_8/com/cgvsu/Main.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/production/CG_task3_8/com/cgvsu/math/AffineTransform.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/production/CG_task3_8/com/cgvsu/math/Matrix3x3.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/production/CG_task3_8/com/cgvsu/math/Matrix4x4.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/production/CG_task3_8/com/cgvsu/math/Vector2.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/production/CG_task3_8/com/cgvsu/math/Vector3.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/production/CG_task3_8/com/cgvsu/math/Vector4.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/production/CG_task3_8/com/cgvsu/model/Model.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/production/CG_task3_8/com/cgvsu/model/Polygon.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/production/CG_task3_8/com/cgvsu/obj/Obj.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/production/CG_task3_8/com/cgvsu/obj/ObjReader.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/production/CG_task3_8/com/cgvsu/obj/ObjReaderException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/production/CG_task3_8/com/cgvsu/obj/ObjWriter.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/production/CG_task3_8/com/cgvsu/obj/ObjWriterException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/com/cgvsu/math/AffineTransformTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/com/cgvsu/math/VectorTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/com/cgvsu/model/ModelTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/com/cgvsu/model/PolygonTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/com/cgvsu/obj/AffineTransformIntegrationTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/com/cgvsu/obj/ObjReaderTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/com/cgvsu/obj/ObjWriterTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/CaracalCube/caracal_cube.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/AlexWithTexture/AlexNeutralWrapped.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/AlexWithTexture/NeutralPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/AlexWithTexture/NeutralWrapped.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapBody.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapBodyPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapFemaleBody.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapFemaleBodyPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapHand.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapHandPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapHead.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapHeadPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapHeadWithMouthSocket.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapHeadWithMouthSocketPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapJaw.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapLowerTeeth.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapSkull.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapSkullPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapTeethPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/Faceform/WrapUpperTeeth.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/LoadingTest.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/NonManifold.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/NonManifold2.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/Teapot.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/Teapot01.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/Teapot02.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/TeapotHoudini.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/TeapotInvalidVertexCount.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/TeapotMaterials.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/TeapotNoUV.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/TeapotNoUVWithTexVertices.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/TeapotPolygroups.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/TeapotWithUniqueUVs.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/Test02.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/Test03.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/Test04.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/Test05.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/Test06.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/Test07.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/Torus.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/Torus01.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/Torus02.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/Torus03.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/Triangle.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/out/test/CG_task3_8/resources/3DModels/SimpleModelsForReaderTests/ТестНаРусском.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/src/com/cgvsu/Main.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/src/com/cgvsu/math/AffineTransform.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/src/com/cgvsu/math/Matrix3x3.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/src/com/cgvsu/math/Matrix4x4.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/src/com/cgvsu/math/Vector2.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/src/com/cgvsu/math/Vector3.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/src/com/cgvsu/math/Vector4.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/src/com/cgvsu/model/Model.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/src/com/cgvsu/model/Polygon.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/src/com/cgvsu/obj/Obj.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/src/com/cgvsu/obj/ObjReader.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/src/com/cgvsu/obj/ObjReaderException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/src/com/cgvsu/obj/ObjWriter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/src/com/cgvsu/obj/ObjWriterException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/test.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/com/cgvsu/math/AffineTransformTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/com/cgvsu/math/VectorTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/com/cgvsu/model/ModelTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/com/cgvsu/model/PolygonTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/com/cgvsu/obj/AffineTransformIntegrationTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/com/cgvsu/obj/ObjReaderTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/com/cgvsu/obj/ObjWriterTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/CaracalCube/caracal_cube.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/AlexWithTexture/AlexNeutralWrapped.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/AlexWithTexture/NeutralPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/AlexWithTexture/NeutralWrapped.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapBody.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapBodyPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapFemaleBody.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapFemaleBodyPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapHand.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapHandPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapHead.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapHeadPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapHeadWithMouthSocket.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapHeadWithMouthSocketPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapJaw.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapLowerTeeth.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapSkull.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapSkullPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapTeethPreview.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/Faceform/WrapUpperTeeth.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/LoadingTest.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/NonManifold.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/NonManifold2.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/Teapot.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/Teapot01.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/Teapot02.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/TeapotHoudini.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/TeapotInvalidVertexCount.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/TeapotMaterials.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/TeapotNoUV.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/TeapotNoUVWithTexVertices.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/TeapotPolygroups.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/TeapotWithUniqueUVs.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/Test02.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/Test03.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/Test04.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/Test05.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/Test06.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/Test07.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/Torus.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/Torus01.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/Torus02.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/Torus03.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/Triangle.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/tests/resources/3DModels/SimpleModelsForReaderTests/ТестНаРусском.obj" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cg-task3/transformed_cube.obj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../cg-task3" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
@@ -23,11 +170,26 @@
     "Application.ProtoCurveApplication.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Huawei/IdeaProjects/CG_projects/CG-main/CG-main"
+    "last_opened_file_path": "C:/Users/Huawei/IdeaProjects/CG_projects/CG-main"
   }
 }]]></component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="CG-main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="CG-main" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="2807425f-d91b-48d0-bb9e-dff83d7bcada" name="Changes" comment="" />

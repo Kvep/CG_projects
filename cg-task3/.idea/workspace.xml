@@ -4,23 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="412f14ad-ca45-43cc-a7f2-06ccb395febb" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/junit_jupiter.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/com/cgvsu/math/AffineTransform.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/com/cgvsu/math/AffineTransformTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/com/cgvsu/obj/AffineTransformIntegrationTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cg-task3.iml" beforeDir="false" afterPath="$PROJECT_DIR$/CG_task3_8.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/cgvsu/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/cgvsu/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/cgvsu/math/Vector.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/cgvsu/math/Vector2.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/cgvsu/math/Vector3.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/cgvsu/model/Model.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/cgvsu/model/Model.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/cgvsu/obj/ObjReader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/cgvsu/obj/ObjReader.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/cgvsu/obj/ObjWriter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/cgvsu/obj/ObjWriter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/resources/3DModels/CaracalCube/caracal_texture.png" beforeDir="false" />
-    </list>
+    <list default="true" id="412f14ad-ca45-43cc-a7f2-06ccb395febb" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -34,7 +18,7 @@
     </option>
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
@@ -63,7 +47,7 @@
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Huawei/IdeaProjects/cg-task3",
+    "last_opened_file_path": "C:/Users/Huawei/IdeaProjects/CG_projects/cg-task3",
     "project.structure.last.edited": "Libraries",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.0"
