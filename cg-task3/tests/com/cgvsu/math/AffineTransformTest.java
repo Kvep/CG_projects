@@ -10,12 +10,14 @@ class AffineTransformTest {
 
     private static final float EPS = 1e-5f;
 
+    // создаёт новую модель и добавляет одну вершину
     private Model createModel(Vector3 vertex) {
         Model model = new Model();
         model.addVertex(vertex);
         return model;
     }
 
+    // сравнение векторов
     private void assertVectorEquals(
             Vector3 expected, Vector3 actual) {
 
@@ -24,9 +26,7 @@ class AffineTransformTest {
         assertEquals(expected.z, actual.z, EPS);
     }
 
-    // ==============================
     // ТЕСТЫ ПЕРЕМЕЩЕНИЯ
-    // ==============================
 
     @Test
     void translationMovesVertexCorrectly() {
@@ -74,9 +74,7 @@ class AffineTransformTest {
         );
     }
 
-    // ==============================
     // ТЕСТЫ ПОВОРОТА
-    // ==============================
 
     @Test
     void rotationAroundXAxisWorksCorrectly() {
@@ -153,9 +151,7 @@ class AffineTransformTest {
         );
     }
 
-    // ==============================
     // ТЕСТЫ МАСШТАБИРОВАНИЯ
-    // ==============================
 
     @Test
     void scalingWorksCorrectlyAlongAllAxes() {
@@ -233,9 +229,10 @@ class AffineTransformTest {
         );
     }
 
-    // ==============================
     // ТЕСТЫ НОРМАЛЕЙ
-    // ==============================
+
+    // при масштабировании нормаль правильно преобразуется с помощью
+    // обратной транспонированной матрицы, а затем нормализуется (её длина становится равна 1
 
     @Test
     void normalsAreNormalizedAfterTransformation() {
@@ -259,6 +256,8 @@ class AffineTransformTest {
         assertEquals(1.0f, normal.length(), EPS);
     }
 
+    // масштабирование с нулевым коэффициентом запрещено даже тогда, когда у модели есть нормали
+
     @Test
     void zeroScalingIsRejectedEvenWhenModelHasNormals() {
         Model model = createModel(new Vector3(1, 2, 3));
@@ -278,9 +277,7 @@ class AffineTransformTest {
         );
     }
 
-    // ==============================
     // ОБЩИЕ ГРАНИЧНЫЕ СЛУЧАИ
-    // ==============================
 
     @Test
     void nullModelThrowsException() {
@@ -317,6 +314,7 @@ class AffineTransformTest {
         assertTrue(model.getVertices().isEmpty());
     }
 
+    // что каждая вершина сдвинулась на (1, 1, 1), независимо от остальных
     @Test
     void transformationCanBeAppliedToMultipleVertices() {
         Model model = new Model();
@@ -344,5 +342,75 @@ class AffineTransformTest {
                 new Vector3(1, 1, 2),
                 model.getVertices().get(2)
         );
+    }
+
+    // После правок
+
+    // Проверка поворота по всем трём осям одновременно
+    @Test
+    void rotationAroundAllAxesWorksCorrectly() {
+        Vector4 point = new Vector4(1, 0, 0, 1);
+
+        Matrix4x4 rotation = AffineTransform.rotation(90, 90, 90);
+
+        Vector4 result = rotation.multiply(point);
+
+        assertEquals(0, result.x, EPS);
+        assertEquals(0, result.y, EPS);
+        assertEquals(-1, result.z, EPS);
+        assertEquals(1, result.w, EPS);
+    }
+
+    // Проверка поворота на нулевые углы
+    @Test
+    void rotationByZeroAnglesReturnsIdentityMatrix() {
+        Matrix4x4 rotation = AffineTransform.rotation(0, 0, 0);
+
+        Matrix4x4 identity = Matrix4x4.identity();
+
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                assertEquals(identity.data[i][j], rotation.data[i][j], EPS);
+            }
+        }
+    }
+
+    // Проверка порядка поворотов X → Y → Z
+    @Test
+    void rotationUsesCorrectOrderOfAxes() {
+        Vector4 point = new Vector4(1, 0, 0, 1);
+
+        Matrix4x4 rotation = AffineTransform.rotation(90, 0, 90);
+
+        Vector4 result = rotation.multiply(point);
+
+        assertEquals(0, result.x, EPS);
+        assertEquals(1, result.y, EPS);
+        assertEquals(0, result.z, EPS);
+    }
+
+    // Проверка одновременного применения всех преобразований
+    @Test
+    void getMatrixCombinesTranslationRotationAndScaling() {
+        AffineTransform transform = new AffineTransform();
+
+        transform.translationX = 10;
+        transform.translationY = 20;
+        transform.translationZ = 30;
+
+        transform.scaleX = 2;
+        transform.scaleY = 3;
+        transform.scaleZ = 1;
+
+        transform.rotationZ = 90;
+
+        Matrix4x4 matrix = transform.getMatrix();
+
+        Vector4 result = matrix.multiply(new Vector4(1, 0, 0, 1));
+
+        assertEquals(10, result.x, EPS);
+        assertEquals(22, result.y, EPS);
+        assertEquals(30, result.z, EPS);
+        assertEquals(1, result.w, EPS);
     }
 }

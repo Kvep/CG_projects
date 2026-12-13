@@ -32,6 +32,7 @@
   "keyToString": {
     "Application.Main.executor": "Run",
     "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.AffineTransformIntegrationTest.executor": "Run",
     "JUnit.All in CG_task3_8.executor": "Run",
     "JUnit.ModelTest.executor": "Run",
     "JUnit.ObjReaderTest.executor": "Run",
@@ -50,7 +51,8 @@
     "last_opened_file_path": "C:/Users/Huawei/IdeaProjects/CG_projects/cg-task3",
     "project.structure.last.edited": "Libraries",
     "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0"
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings"
   }
 }]]></component>
   <component name="RecentsManager">

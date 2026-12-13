@@ -112,6 +112,53 @@ public class Matrix3x3 {
         return result;
     }
 
+    public static Matrix3x3 reverse(Matrix3x3 matrix) {
+        float a = matrix.data[0][0];
+        float b = matrix.data[0][1];
+        float c = matrix.data[0][2];
+
+        float d = matrix.data[1][0];
+        float e = matrix.data[1][1];
+        float f = matrix.data[1][2];
+
+        float g = matrix.data[2][0];
+        float h = matrix.data[2][1];
+        float i = matrix.data[2][2];
+
+        float det = a * e * i + c * d * h + b * f * g
+                - c * e * g - a * f * h - b * d * i;
+
+        if (!Float.isFinite(det) || Math.abs(det) < 1e-7) {
+            throw new IllegalArgumentException(
+                    "Transformation matrix is singular"
+            );
+        }
+
+        float invDet = 1.0f / det;
+
+        return new Matrix3x3(new float[][]{
+                {
+                        (e * i - f * h) * invDet,
+                        (c * h - b * i) * invDet,
+                        (b * f - c * e) * invDet
+                },
+                {
+                        (f * g - d * i) * invDet,
+                        (a * i - c * g) * invDet,
+                        (c * d - a * f) * invDet
+                },
+                {
+                        (d * h - e * g) * invDet,
+                        (b * g - a * h) * invDet,
+                        (a * e - b * d) * invDet
+                }
+        });
+    }
+
+    public static Matrix3x3 inverseTranspose(Matrix3x3 matrix) {
+        return reverse(matrix).transpose();
+    }
+
     public void print() {
         for (int row = 0; row < data.length; row++) {
             for (int col = 0; col < data[0].length; col++) {

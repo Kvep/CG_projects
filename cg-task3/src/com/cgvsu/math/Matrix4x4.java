@@ -112,6 +112,61 @@ public class Matrix4x4 {
         return result;
     }
 
+    public Matrix4x4 reverse() {
+        float a = data[0][0], b = data[0][1], c = data[0][2], d = data[0][3];
+        float e = data[1][0], f = data[1][1], g = data[1][2], h = data[1][3];
+        float i = data[2][0], j = data[2][1], k = data[2][2], l = data[2][3];
+        float m = data[3][0], n = data[3][1], o = data[3][2], p = data[3][3];
+
+        float M00 = det3x3(f, g, h, j, k, l, m, o, p);
+        float M01 = det3x3(e, g, h, i, k, l, m, o, p);
+        float M02 = det3x3(e, f, h, i, j, l, m, n, p);
+        float M03 = det3x3(e, f, g, i, j, k, m, n, o);
+
+        float M10 = det3x3(b, c, d, j, k, l, n, o, p);
+        float M11 = det3x3(a, c, d, i, k, l, m, o, p);
+        float M12 = det3x3(a, b, d, i, j, l, m, n, p);
+        float M13 = det3x3(a, b, c, i, j, k, m, n, o);
+
+        float M20 = det3x3(b, c, d, f, g, h, n, o, p);
+        float M21 = det3x3(a, c, d, e, g, h, m, o, p);
+        float M22 = det3x3(a, b, d, e, f, h, m, n, p);
+        float M23 = det3x3(a, b, c, e, f, g, m, n, o);
+
+        float M30 = det3x3(b, c, d, f, g, h, j, k, l);
+        float M31 = det3x3(a, c, d, e, g, h, i, k, l);
+        float M32 = det3x3(a, b, d, e, f, h, i, j, l);
+        float M33 = det3x3(a, b, c, e, f, g, i, j, k);
+
+        float det = a * M00 - b * M01 + c * M02 - d * M03;
+
+        float invDet = 1.0f / det;
+
+        if (!Float.isFinite(det) || Math.abs(det) < 1e-7) {
+            throw new IllegalArgumentException(
+                    "Transformation matrix is singular"
+            );
+        }
+
+        return new Matrix4x4(new float[][]{
+                {M00 * invDet, -M10 * invDet, M20 * invDet, -M30 * invDet},
+                {-M01 * invDet, M11 * invDet, -M21 * invDet, M31 * invDet},
+                {M02 * invDet, -M12 * invDet, M22 * invDet, -M32 * invDet},
+                {-M03 * invDet, M13 * invDet, -M23 * invDet, M33 * invDet}
+        });
+    }
+
+    public Matrix4x4 inverseTranspose() {
+        return reverse().transpose();
+    }
+
+    private static float det3x3(float a, float b, float c, float d, float e,
+                                float f, float g, float h, float i) {
+
+        return a * e * i + c * d * h + b * f * g
+                - c * e * g - a * f * h - b * d * i;
+    }
+
     public void print() {
         for (int row = 0; row < data.length; row++) {
             for (int col = 0; col < data[0].length; col++) {

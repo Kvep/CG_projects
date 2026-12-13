@@ -5,9 +5,23 @@ import com.cgvsu.model.Model;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.cgvsu.math.Matrix3x3.inverseTranspose;
+
 public class AffineTransform {
 
     private static final float EPS = 1e-9f;
+
+    public float translationX = 0f;
+    public float translationY = 0f;
+    public float translationZ = 0f;
+
+    public float scaleX = 1f;
+    public float scaleY = 1f;
+    public float scaleZ = 1f;
+
+    public float rotationX = 0f;
+    public float rotationY = 0f;
+    public float rotationZ = 0f;
 
     // Перемещение
     public static Matrix4x4 translation(float x, float y, float z) {
@@ -76,16 +90,81 @@ public class AffineTransform {
         });
     }
 
+    public static Matrix4x4 rotation(float angleX, float angleY, float angleZ) {
+        double x = Math.toRadians(angleX);
+        double y = Math.toRadians(angleY);
+        double z = Math.toRadians(angleZ);
+
+        float sinX = (float) Math.sin(x);
+        float cosX = (float) Math.cos(x);
+
+        float sinY = (float) Math.sin(y);
+        float cosY = (float) Math.cos(y);
+
+        float sinZ = (float) Math.sin(z);
+        float cosZ = (float) Math.cos(z);
+
+        Matrix4x4 rx = new Matrix4x4(new float[][]{
+                {1, 0, 0, 0},
+                {0, cosX, -sinX, 0},
+                {0, sinX, cosX, 0},
+                {0, 0, 0, 1}
+        });
+
+        Matrix4x4 ry = new Matrix4x4(new float[][]{
+                {cosY, 0, sinY, 0},
+                {0, 1, 0, 0},
+                {-sinY, 0, cosY, 0},
+                {0, 0, 0, 1}
+        });
+
+        Matrix4x4 rz = new Matrix4x4(new float[][]{
+                {cosZ, -sinZ, 0, 0},
+                {sinZ, cosZ, 0, 0},
+                {0, 0, 1, 0},
+                {0, 0, 0, 1}
+        });
+
+        // Сначала X, затем Y, затем Z
+        return rz.multiply(ry).multiply(rx);
+    }
+
+    // Матрица преобразования
+    public Matrix4x4 getMatrix() {
+
+        Matrix4x4 translationMatrix = translation(
+                translationX, translationY, translationZ
+        );
+
+        Matrix4x4 scalingMatrix = scaling(
+                scaleX, scaleY, scaleZ
+        );
+
+        Matrix4x4 rotationMatrix = rotation(
+                rotationX, rotationY, rotationZ
+        );
+
+        // Масштабирование, поворот, перенос
+        return translationMatrix.multiply(rotationMatrix).multiply(scalingMatrix);
+    }
+
     // Применение преобразования к модели
-    public static void apply(Model model, Matrix4x4 matrix) {
+    public static Model apply(Model model, Matrix4x4 matrix) {
         if (model == null || matrix == null) {
             throw new IllegalArgumentException(
                     "Model and matrix must not be null"
             );
         }
 
-        // Вычисление матрицы нормалей до изменения модели.
-        Matrix3x3 normalMatrix = inverseTranspose3x3(matrix);
+        // матрица 3x3
+        Matrix3x3 matrix3x3 = new Matrix3x3(new float[][]{
+                {matrix.data[0][0], matrix.data[0][1], matrix.data[0][2]},
+                {matrix.data[1][0], matrix.data[1][1], matrix.data[1][2]},
+                {matrix.data[2][0], matrix.data[2][1], matrix.data[2][2]}
+        });
+
+        // Матрица нормалей — обратная транспонированная к матрице 3x3.
+        Matrix3x3 normalMatrix = inverseTranspose(matrix3x3);
 
         List<Vector3> transformedVertices = new ArrayList<>();
         List<Vector3> transformedNormals = new ArrayList<>();
@@ -96,7 +175,7 @@ public class AffineTransform {
                     vertex.x,
                     vertex.y,
                     vertex.z,
-                    1
+                    1.0f
             );
 
             Vector4 result = matrix.multiply(point); // преобразование
@@ -127,6 +206,14 @@ public class AffineTransform {
                 transformed = transformed.divide(length);
             }
 
+            if (!Float.isFinite(transformed.x)
+                    || !Float.isFinite(transformed.y)
+                    || !Float.isFinite(transformed.z)) {
+                throw new ArithmeticException(
+                        "Invalid transformed normal"
+                );
+            }
+
             transformedNormals.add(transformed);
         }
 
@@ -148,49 +235,7 @@ public class AffineTransform {
             original.y = transformed.y;
             original.z = transformed.z;
         }
-    }
 
-    // Обратная транспонированная матрица линейной части.
-    private static Matrix3x3 inverseTranspose3x3(Matrix4x4 matrix) {
-        float a = matrix.data[0][0];
-        float b = matrix.data[0][1];
-        float c = matrix.data[0][2];
-
-        float d = matrix.data[1][0];
-        float e = matrix.data[1][1];
-        float f = matrix.data[1][2];
-
-        float g = matrix.data[2][0];
-        float h = matrix.data[2][1];
-        float i = matrix.data[2][2];
-        
-        float det = a * e * i + c * d * h + b * f * g
-                        - c * e * g - a * f * h - b * d * i;
-
-        if (!Float.isFinite(det) || Math.abs(det) < EPS) {
-            throw new IllegalArgumentException(
-                    "Transformation matrix is singular"
-            );
-        }
-
-        float invDet = 1.0f / det;
-
-        return new Matrix3x3(new float[][]{
-                {
-                        (e * i - f * h) * invDet,
-                        (f * g - d * i) * invDet,
-                        (d * h - e * g) * invDet
-                },
-                {
-                        (c * h - b * i) * invDet,
-                        (a * i - c * g) * invDet,
-                        (b * g - a * h) * invDet
-                },
-                {
-                        (b * f - c * e) * invDet,
-                        (c * d - a * f) * invDet,
-                        (a * e - b * d) * invDet
-                }
-        });
+        return model;
     }
 }
