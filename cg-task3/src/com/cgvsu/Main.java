@@ -16,7 +16,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // Пути к OBJ-файлам — оставлены без изменений.
+        // Пути к OBJ-файлам — без изменений.
         Path inputPath = Path.of(
                 "tests/resources/3DModels/CaracalCube/caracal_cube.obj"
         );
@@ -44,36 +44,29 @@ public class Main {
             // 3. Создание объекта аффинного преобразования.
             AffineTransform transform = new AffineTransform();
 
-            // Перемещение.
-            transform.translationX = 2.0f;
-            transform.translationY = 3.0f;
-            transform.translationZ = 1.0f;
+            // Настройка перемещения.
+            transform.setTranslation(2.0f, 3.0f, 1.0f);
 
-            // Поворот вокруг трех осей.
-            transform.rotationX = 30.0f;
-            transform.rotationY = 45.0f;
-            transform.rotationZ = 60.0f;
+            // Настройка поворота вокруг трёх осей.
+            transform.setRotation(30.0f, 45.0f, 60.0f);
 
-            // Масштабирование.
-            transform.scaleX = 1.75f;
-            transform.scaleY = 1.0f;
-            transform.scaleZ = 0.8f;
+            // Настройка масштабирования.
+            transform.setScale(1.75f, 1.0f, 0.8f);
 
             // 4. Получение общей матрицы преобразования.
             System.out.println("\n=== TRANSFORMATION MATRIX ===");
 
             Matrix4x4 transformationMatrix = transform.getMatrix();
-
             transformationMatrix.print();
 
             // 5. Применение преобразования к модели.
-            AffineTransform.apply(model, transformationMatrix);
+            transform.apply(model);
 
             System.out.println("\nПреобразования успешно выполнены!");
 
             System.out.println("Перемещение: (2, 3, 1)");
             System.out.println("Поворот: (30, 45, 60) градусов");
-            System.out.println("Масштабирование: (1.5, 1.0, 0.8)");
+            System.out.println("Масштабирование: (1.75, 1.0, 0.8)");
 
             // 6. Вывод преобразованных вершин.
             printVertices("ВЕРШИНЫ ПОСЛЕ ПРЕОБРАЗОВАНИЙ", model);

@@ -11,150 +11,53 @@ public class AffineTransform {
 
     private static final float EPS = 1e-9f;
 
-    public float translationX = 0f;
-    public float translationY = 0f;
-    public float translationZ = 0f;
+    private float translationX = 0f;
+    private float translationY = 0f;
+    private float translationZ = 0f;
 
-    public float scaleX = 1f;
-    public float scaleY = 1f;
-    public float scaleZ = 1f;
+    private float scaleX = 1f;
+    private float scaleY = 1f;
+    private float scaleZ = 1f;
 
-    public float rotationX = 0f;
-    public float rotationY = 0f;
-    public float rotationZ = 0f;
+    private float rotationX = 0f;
+    private float rotationY = 0f;
+    private float rotationZ = 0f;
 
-    // Перемещение
-    public static Matrix4x4 translation(float x, float y, float z) {
-        Matrix4x4 matrix = Matrix4x4.identity();
-
-        matrix.data[0][3] = x;
-        matrix.data[1][3] = y;
-        matrix.data[2][3] = z;
-
-        return matrix;
+    public void setScale(float x, float y, float z) {
+        this.scaleX = x;
+        this.scaleY = y;
+        this.scaleZ = z;
     }
 
-    // Масштабирование
-    public static Matrix4x4 scaling(float x, float y, float z) {
-        Matrix4x4 matrix = Matrix4x4.identity();
-
-        matrix.data[0][0] = x;
-        matrix.data[1][1] = y;
-        matrix.data[2][2] = z;
-
-        return matrix;
+    public void setTranslation(float x, float y, float z) {
+        this.translationX = x;
+        this.translationY = y;
+        this.translationZ = z;
     }
 
-    // Поворот вокруг X
-    public static Matrix4x4 rotationX(float angleDegrees) {
-        double angle = Math.toRadians(angleDegrees);
-
-        float sin = (float) Math.sin(angle);
-        float cos = (float) Math.cos(angle);
-
-        return new Matrix4x4(new float[][]{
-                {1, 0, 0, 0},
-                {0, cos, -sin, 0},
-                {0, sin, cos, 0},
-                {0, 0, 0, 1}
-        });
-    }
-
-    // Поворот вокруг Y
-    public static Matrix4x4 rotationY(float angleDegrees) {
-        double angle = Math.toRadians(angleDegrees);
-
-        float sin = (float) Math.sin(angle);
-        float cos = (float) Math.cos(angle);
-
-        return new Matrix4x4(new float[][]{
-                {cos, 0, sin, 0},
-                {0, 1, 0, 0},
-                {-sin, 0, cos, 0},
-                {0, 0, 0, 1}
-        });
-    }
-
-    // Поворот вокруг Z
-    public static Matrix4x4 rotationZ(float angleDegrees) {
-        double angle = Math.toRadians(angleDegrees);
-
-        float sin = (float) Math.sin(angle);
-        float cos = (float) Math.cos(angle);
-
-        return new Matrix4x4(new float[][]{
-                {cos, -sin, 0, 0},
-                {sin, cos, 0, 0},
-                {0, 0, 1, 0},
-                {0, 0, 0, 1}
-        });
-    }
-
-    public static Matrix4x4 rotation(float angleX, float angleY, float angleZ) {
-        double x = Math.toRadians(angleX);
-        double y = Math.toRadians(angleY);
-        double z = Math.toRadians(angleZ);
-
-        float sinX = (float) Math.sin(x);
-        float cosX = (float) Math.cos(x);
-
-        float sinY = (float) Math.sin(y);
-        float cosY = (float) Math.cos(y);
-
-        float sinZ = (float) Math.sin(z);
-        float cosZ = (float) Math.cos(z);
-
-        Matrix4x4 rx = new Matrix4x4(new float[][]{
-                {1, 0, 0, 0},
-                {0, cosX, -sinX, 0},
-                {0, sinX, cosX, 0},
-                {0, 0, 0, 1}
-        });
-
-        Matrix4x4 ry = new Matrix4x4(new float[][]{
-                {cosY, 0, sinY, 0},
-                {0, 1, 0, 0},
-                {-sinY, 0, cosY, 0},
-                {0, 0, 0, 1}
-        });
-
-        Matrix4x4 rz = new Matrix4x4(new float[][]{
-                {cosZ, -sinZ, 0, 0},
-                {sinZ, cosZ, 0, 0},
-                {0, 0, 1, 0},
-                {0, 0, 0, 1}
-        });
-
-        // Сначала X, затем Y, затем Z
-        return rz.multiply(ry).multiply(rx);
-    }
-
-    // Матрица преобразования
-    public Matrix4x4 getMatrix() {
-
-        Matrix4x4 translationMatrix = translation(
-                translationX, translationY, translationZ
-        );
-
-        Matrix4x4 scalingMatrix = scaling(
-                scaleX, scaleY, scaleZ
-        );
-
-        Matrix4x4 rotationMatrix = rotation(
-                rotationX, rotationY, rotationZ
-        );
-
-        // Масштабирование, поворот, перенос
-        return translationMatrix.multiply(rotationMatrix).multiply(scalingMatrix);
+    public void setRotation(float x, float y, float z) {
+        this.rotationX = x;
+        this.rotationY = y;
+        this.rotationZ = z;
     }
 
     // Применение преобразования к модели
-    public static Model apply(Model model, Matrix4x4 matrix) {
-        if (model == null || matrix == null) {
+    public Model apply(Model model) {
+        if (model == null) {
             throw new IllegalArgumentException(
-                    "Model and matrix must not be null"
+                    "Model must not be null"
             );
         }
+
+        if (Math.abs(scaleX) < EPS
+                || Math.abs(scaleY) < EPS
+                || Math.abs(scaleZ) < EPS) {
+            throw new IllegalArgumentException(
+                    "Scale values must not be zero"
+            );
+        }
+
+        Matrix4x4 matrix = getMatrix();
 
         // матрица 3x3
         Matrix3x3 matrix3x3 = new Matrix3x3(new float[][]{
@@ -237,5 +140,130 @@ public class AffineTransform {
         }
 
         return model;
+    }
+
+    // Матрица преобразования
+    public Matrix4x4 getMatrix() {
+
+        Matrix4x4 translationMatrix = translation(
+                translationX, translationY, translationZ
+        );
+
+        Matrix4x4 scalingMatrix = scaling(
+                scaleX, scaleY, scaleZ
+        );
+
+        Matrix4x4 rotationMatrix = rotation(
+                rotationX, rotationY, rotationZ
+        );
+
+        // Масштабирование, поворот, перенос
+        return translationMatrix.multiply(rotationMatrix).multiply(scalingMatrix);
+    }
+
+    // Перемещение
+    private Matrix4x4 translation(float x, float y, float z) {
+        Matrix4x4 matrix = Matrix4x4.identity();
+
+        matrix.data[0][3] = x;
+        matrix.data[1][3] = y;
+        matrix.data[2][3] = z;
+
+        return matrix;
+    }
+
+    // Масштабирование
+    private Matrix4x4 scaling(float x, float y, float z) {
+        Matrix4x4 matrix = Matrix4x4.identity();
+
+        matrix.data[0][0] = x;
+        matrix.data[1][1] = y;
+        matrix.data[2][2] = z;
+
+        return matrix;
+    }
+
+    // Поворот вокруг X
+    public static Matrix4x4 rotationX(float angleDegrees) {
+        double angle = Math.toRadians(angleDegrees);
+
+        float sin = (float) Math.sin(angle);
+        float cos = (float) Math.cos(angle);
+
+        return new Matrix4x4(new float[][]{
+                {1, 0, 0, 0},
+                {0, cos, -sin, 0},
+                {0, sin, cos, 0},
+                {0, 0, 0, 1}
+        });
+    }
+
+    // Поворот вокруг Y
+    private Matrix4x4 rotationY(float angleDegrees) {
+        double angle = Math.toRadians(angleDegrees);
+
+        float sin = (float) Math.sin(angle);
+        float cos = (float) Math.cos(angle);
+
+        return new Matrix4x4(new float[][]{
+                {cos, 0, sin, 0},
+                {0, 1, 0, 0},
+                {-sin, 0, cos, 0},
+                {0, 0, 0, 1}
+        });
+    }
+
+    // Поворот вокруг Z
+    private Matrix4x4 rotationZ(float angleDegrees) {
+        double angle = Math.toRadians(angleDegrees);
+
+        float sin = (float) Math.sin(angle);
+        float cos = (float) Math.cos(angle);
+
+        return new Matrix4x4(new float[][]{
+                {cos, -sin, 0, 0},
+                {sin, cos, 0, 0},
+                {0, 0, 1, 0},
+                {0, 0, 0, 1}
+        });
+    }
+
+    private Matrix4x4 rotation(float angleX, float angleY, float angleZ) {
+        double x = Math.toRadians(angleX);
+        double y = Math.toRadians(angleY);
+        double z = Math.toRadians(angleZ);
+
+        float sinX = (float) Math.sin(x);
+        float cosX = (float) Math.cos(x);
+
+        float sinY = (float) Math.sin(y);
+        float cosY = (float) Math.cos(y);
+
+        float sinZ = (float) Math.sin(z);
+        float cosZ = (float) Math.cos(z);
+
+        Matrix4x4 rx = new Matrix4x4(new float[][]{
+                {1, 0, 0, 0},
+                {0, cosX, -sinX, 0},
+                {0, sinX, cosX, 0},
+                {0, 0, 0, 1}
+        });
+
+        Matrix4x4 ry = new Matrix4x4(new float[][]{
+                {cosY, 0, sinY, 0},
+                {0, 1, 0, 0},
+                {-sinY, 0, cosY, 0},
+                {0, 0, 0, 1}
+        });
+
+        Matrix4x4 rz = new Matrix4x4(new float[][]{
+                {cosZ, -sinZ, 0, 0},
+                {sinZ, cosZ, 0, 0},
+                {0, 0, 1, 0},
+                {0, 0, 0, 1}
+        });
+
+        // Сначала X, затем Y, затем Z
+        return rz.multiply(ry).multiply(rx);
     }
 }
